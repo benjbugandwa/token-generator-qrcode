@@ -1,0 +1,11 @@
+A la racine de ce repertoire se trouve un projet C# connecté à une base de données SQL server.
+Ta mission consiste à:
+
+- Générer des image à partir du champ "qrcode_source" et les stocker dans le champ "QRCode_Image", mais uniquement pour les lignes dont QRCode_Image est NULL;
+- Ces images seront affichées sous forme de QR code sur le rapport (ReportViewer) qui sera développé après.
+
+
+- Ajoute un nouveau rapport qui génère les jetons d'enregistrement. Ce rapport doit fonctionner comme le rapport des badges: sélection du projet dans la liste déroulante, click sur le bouton d'exécution pour afficher le rapport.
+- Format du rapport: le rapport doit s'inspirer du modèle qui se trouve ici:"C:\DATA\DATA 2026\IM TOOLS\QRCode_Gen_App\qr_code_gen\Token_Enregistrement_Template.pdf";Il s'agit des pages A4 qui affichent 36 jetons par page; Les jetons sont alignés et organisés  en 3 colonnes et 12 lignes,  tout en laissant les marges et des espacements entre les jetons pour le découpage. 
+Chaque badge comporte:  (1) un titre (statique): "JETON D'ENREGISTREMENT", (2) un qr code qui encode le champ "QRCode_Image", (3) unique_id, (4) individual_fullname, (5) un texte statique "KATANIKA-2026" 
+Le reportViewer doit permettre d'exporter le rapport dans différents format: word, pdf, excel.

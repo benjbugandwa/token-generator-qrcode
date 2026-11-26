@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="TOKEN_GEN_DBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="identification_data">
+          <Key>
+            <PropertyRef Name="unique_id" />
+          </Key>
+          <Property Name="unique_id" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="individual_fullname" Type="varchar" MaxLength="50" />
+          <Property Name="individual_sexe" Type="varchar" MaxLength="50" />
+          <Property Name="site_name" Type="varchar" MaxLength="50" />
+          <Property Name="family_size" Type="int" />
+          <Property Name="individual_age" Type="int" />
+          <Property Name="qrcode_source" Type="varchar(max)" />
+          <Property Name="photo_kobo_name" Type="varchar(max)" />
+          <Property Name="individual_photo" Type="varbinary(max)" />
+          <Property Name="QRCode_Image" Type="varbinary(max)" />
+          <Property Name="project_code" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityContainer Name="TOKEN_GEN_DBModelStoreContainer">
+          <EntitySet Name="identification_data" EntityType="Self.identification_data" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="TOKEN_GEN_DBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="identification_data">
+          <Key>
+            <PropertyRef Name="unique_id" />
+          </Key>
+          <Property Name="unique_id" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="individual_fullname" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="individual_sexe" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="site_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="family_size" Type="Int32" />
+          <Property Name="individual_age" Type="Int32" />
+          <Property Name="qrcode_source" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="photo_kobo_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="individual_photo" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="QRCode_Image" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="project_code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityContainer Name="TOKEN_GEN_DBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="identification_data" EntityType="Self.identification_data" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="TOKEN_GEN_DBModelStoreContainer" CdmEntityContainer="TOKEN_GEN_DBEntities">
+          <EntitySetMapping Name="identification_data">
+            <EntityTypeMapping TypeName="TOKEN_GEN_DBModel.identification_data">
+              <MappingFragment StoreEntitySet="identification_data">
+                <ScalarProperty Name="unique_id" ColumnName="unique_id" />
+                <ScalarProperty Name="individual_fullname" ColumnName="individual_fullname" />
+                <ScalarProperty Name="individual_sexe" ColumnName="individual_sexe" />
+                <ScalarProperty Name="site_name" ColumnName="site_name" />
+                <ScalarProperty Name="family_size" ColumnName="family_size" />
+                <ScalarProperty Name="individual_age" ColumnName="individual_age" />
+                <ScalarProperty Name="qrcode_source" ColumnName="qrcode_source" />
+                <ScalarProperty Name="photo_kobo_name" ColumnName="photo_kobo_name" />
+                <ScalarProperty Name="individual_photo" ColumnName="individual_photo" />
+                <ScalarProperty Name="QRCode_Image" ColumnName="QRCode_Image" />
+                <ScalarProperty Name="project_code" ColumnName="project_code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

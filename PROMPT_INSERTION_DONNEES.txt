@@ -1,0 +1,8 @@
+Tu dois maintenant insérer les données du fichier "C:\DATA\DATA 2026\IM TOOLS\QRCode_Gen_App\qr_code_gen\data_katanika.xlsx" dans la base de données, dans la table "identification_data"; 
+
+Remarque:
+- Ne pas écraser les données existantes 
+- La première ligne comporte les noms des colonnes (à ne pas insérer)
+- Les colonnes portent les mêmes noms que les champs correspondant dans la table.
+
+A la fin de l'insertion, fais un rapport en mentionnant: le nombre de lignes insérées et le nombre d'échecs d'insertion;

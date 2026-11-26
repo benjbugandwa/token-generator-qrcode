@@ -1,0 +1,23 @@
+
+
+
+A la racine de ce repertoire se trouve un projet C# connecté à une base de données SQL server.
+Ta mission consiste à:
+- Vérifier si toutes le dépendances et bibliothèques nécessaires sont installées.
+- Installer QRCoder
+- Générer des image à partir du champ "qrcode_source" et les stocker dans le champ "QRCode_Image"
+- Ces images seront afficher sous forme de QR code sur un rapport (ReportViewer) qui sera développé après
+
+
+Commence par analyser le projet à la racine de repertoire, en vérifiant la connectivité à la base de données, la structure du projet, et si toutes les dépendances et toutes les bibliothèques nécessaires sont installées. 
+
+Ensuite, passe à l'étape suivante:
+
+- Ajoute un nouveau formulaire avec une liste déroulante qui permet de sélectionner le projet (champ "project_code"), un composant reportViewer pour afficher le rapport et un bouton pour lancer l'exécution du rapport ;
+- Ajoute un bouton sur le formulaire principale pour ouvrir le nouveau formulaire.
+- Format du rapport: pages A4 qui affichent 10 badges par page (ou 12 badges par page si possible); Les badges sont alignés et organisés  en deux colonnes,  tout en laissant les marges et des espacements entre les badges pour le découpage. 
+Chaque badge comporte: (1) deux logos (les images à utiliser comme logos se trouvent dans le dossier: "C:\DATA\DATA 2026\IM TOOLS\QRCode_Gen_App\qr_code_gen\images"), (2) un titre (statique): "DISTRIBUTION CBI RUGIGI", (3) un qr code qui encode le champ "QRCode_Image", (4) unique_id, (5) individual_fullname, (6) individual_sexe, et (7)un texte statique "Montant: CDF 303.750" 
+Tu dois t'inspirer du modèle qui se trouve ici:"C:\DATA\DATA 2026\IM TOOLS\QRCode_Gen_App\qr_code_gen\Token_Report_Template.pdf".
+Le reportViewer doit permettre d'exporter le rapport dans différents format: word, pdf, etc.
+
+ 
