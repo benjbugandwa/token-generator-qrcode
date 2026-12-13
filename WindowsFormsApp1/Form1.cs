@@ -32,6 +32,7 @@ namespace WindowsFormsApp1
         private async void btnRegenerateAll_Click(object sender, EventArgs e)
         {
             var answer = MessageBox.Show(
+                this,
                 "Toutes les images QR code existantes seront remplacées. Continuer ?",
                 "Régénération complète",
                 MessageBoxButtons.YesNo,
@@ -55,25 +56,119 @@ namespace WindowsFormsApp1
             }
         }
 
+        private async void mnuRefreshStats_Click(object sender, EventArgs e)
+        {
+            await RefreshStatisticsAsync();
+        }
+
+        private async void mnuDatabaseConfig_Click(object sender, EventArgs e)
+        {
+            if (_cancellation != null)
+            {
+                return;
+            }
+
+            using (var form = new DatabaseConfigForm())
+            {
+                if (form.ShowDialog(this) == DialogResult.OK && form.ConfigurationSaved)
+                {
+                    AppendLog("Configuration serveur SQL mise à jour : " + DatabaseConfigService.Load().GetDisplayEndpoint());
+                    await RefreshStatisticsAsync();
+                }
+            }
+        }
+
+        private void mnuExit_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
         private void btnReport_Click(object sender, EventArgs e)
         {
-            using (var form = new ReportForm())
-            {
-                form.ShowDialog(this);
-            }
+            OpenDialogForm(() => new ReportForm());
         }
 
         private void btnBadgeReport_Click(object sender, EventArgs e)
         {
-            using (var form = new BadgeReportForm())
-            {
-                form.ShowDialog(this);
-            }
+            OpenDialogForm(() => new BadgeReportForm());
         }
 
         private void btnTokenReport_Click(object sender, EventArgs e)
         {
-            using (var form = new RegistrationTokenReportForm())
+            OpenDialogForm(() => new RegistrationTokenReportForm());
+        }
+
+        private void btnFactsheetReport_Click(object sender, EventArgs e)
+        {
+            OpenDialogForm(() => new FactsheetReportForm());
+        }
+
+        private void btnRegistrationFormReport_Click(object sender, EventArgs e)
+        {
+            OpenDialogForm(() => new RegistrationFormReportForm());
+        }
+
+        private void btnFocalPointSearch_Click(object sender, EventArgs e)
+        {
+            OpenDialogForm(() => new FocalPointSearchForm());
+        }
+
+        private async void mnuGenerateFpQrCodes_Click(object sender, EventArgs e)
+        {
+            if (_cancellation != null)
+            {
+                return;
+            }
+
+            SetBusy(true);
+            _cancellation = new CancellationTokenSource();
+            var token = _cancellation.Token;
+
+            AppendLog("Génération des QR codes manquants (data_focalpoint_katanika)...");
+            var progress = new Progress<QRCodeGenerationProgress>(OnProgressChanged);
+
+            try
+            {
+                var result = await Task.Run(
+                    () => RegistrationFormService.GenerateQrCodes(false, progress, token),
+                    token);
+
+                progressBar.Maximum = Math.Max(1, result.Total);
+                progressBar.Value = Math.Min(result.Generated + result.Failed, progressBar.Maximum);
+
+                AppendLog($"Registration Form terminé : {result.Generated} image(s) QR générée(s) sur {result.Total} ligne(s), {result.Failed} erreur(s).");
+
+                foreach (var error in result.Errors.Take(20))
+                {
+                    AppendLog("  Erreur - " + error);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                AppendLog("Génération annulée (data_focalpoint_katanika). Les images déjà créées ont été enregistrées.");
+            }
+            catch (Exception ex)
+            {
+                AppendLog("Échec de la génération (data_focalpoint_katanika) : " + ex.Message);
+                MessageBox.Show(this, ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _cancellation.Dispose();
+                _cancellation = null;
+                SetBusy(false);
+                await RefreshStatisticsAsync();
+            }
+        }
+
+        private void OpenDialogForm<TForm>(Func<TForm> factory) where TForm : Form
+        {
+            if (_cancellation != null)
+            {
+                return;
+            }
+
+            using (var form = factory())
             {
                 form.ShowDialog(this);
             }
@@ -133,7 +228,7 @@ namespace WindowsFormsApp1
             catch (Exception ex)
             {
                 AppendLog("Échec de la génération : " + ex.Message);
-                MessageBox.Show(ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, ex.Message, "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -164,7 +259,7 @@ namespace WindowsFormsApp1
 
             if (uniqueId.Length == 0)
             {
-                MessageBox.Show("Saisissez un unique_id à afficher.", "Aperçu", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, "Saisissez un unique_id à afficher.", "Aperçu", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -174,7 +269,7 @@ namespace WindowsFormsApp1
             {
                 var row = await Task.Run(() =>
                 {
-                    using (var db = new TOKEN_GEN_DBEntities())
+                    using (var db = TOKEN_GEN_DBEntities.Create())
                     {
                         return db.identification_data
                             .AsNoTracking()
@@ -220,32 +315,73 @@ namespace WindowsFormsApp1
 
         private async Task RefreshStatisticsAsync()
         {
+            statusLabel.Text = "Actualisation des statistiques en cours...";
+
             try
             {
                 var stats = await Task.Run(() =>
                 {
-                    using (var db = new TOKEN_GEN_DBEntities())
+                    int total;
+                    int withSource;
+                    int withImage;
+                    int missing;
+
+                    using (var db = TOKEN_GEN_DBEntities.Create())
                     {
-                        return new
-                        {
-                            Total = db.identification_data.Count(),
-                            WithSource = db.identification_data.Count(r => r.qrcode_source != null && r.qrcode_source != ""),
-                            WithImage = db.identification_data.Count(r => r.QRCode_Image != null),
-                            Missing = db.identification_data.Count(r => r.qrcode_source != null && r.qrcode_source != "" && r.QRCode_Image == null)
-                        };
+                        total = db.identification_data.Count();
+                        withSource = db.identification_data.Count(r => r.qrcode_source != null && r.qrcode_source != "");
+                        withImage = db.identification_data.Count(r => r.QRCode_Image != null);
+                        missing = db.identification_data.Count(r => r.qrcode_source != null && r.qrcode_source != "" && r.QRCode_Image == null);
                     }
+
+                    Tuple<int, int> factsheetSummary = null;
+                    try
+                    {
+                        factsheetSummary = FactsheetService.GetDatabaseSummary();
+                    }
+                    catch
+                    {
+                        // La table factsheet peut être absente dans d'autres environnements.
+                    }
+
+                    return new
+                    {
+                        Total = total,
+                        WithSource = withSource,
+                        WithImage = withImage,
+                        Missing = missing,
+                        FactsheetHouseholds = factsheetSummary != null ? factsheetSummary.Item1 : -1,
+                        FactsheetIndividuals = factsheetSummary != null ? factsheetSummary.Item2 : -1
+                    };
                 });
 
                 lblStats.Text = string.Format(
-                    "Enregistrements : {0}   |   avec qrcode_source : {1}   |   avec image QR : {2}   |   à générer : {3}",
+                    "Identification : {0:N0} lignes   |   avec qrcode_source : {1:N0}   |   avec image QR : {2:N0}   |   à générer : {3:N0}",
                     stats.Total,
                     stats.WithSource,
                     stats.WithImage,
                     stats.Missing);
+
+                var endpoint = DatabaseConfigService.Load().GetDisplayEndpoint();
+
+                if (stats.FactsheetHouseholds >= 0)
+                {
+                    statusLabel.Text = string.Format(
+                        "Serveur : {0}  |  Factsheet PDI : {1:N0} ménages ({2:N0} individus)",
+                        endpoint,
+                        stats.FactsheetHouseholds,
+                        stats.FactsheetIndividuals);
+                }
+                else
+                {
+                    statusLabel.Text = "Connecté à : " + endpoint;
+                }
             }
             catch (Exception ex)
             {
-                lblStats.Text = "Base de données indisponible : " + ex.Message;
+                var endpoint = DatabaseConfigService.Load().GetDisplayEndpoint();
+                lblStats.Text = "Base de données indisponible (" + endpoint + ") : " + ex.Message;
+                statusLabel.Text = "Serveur indisponible : " + endpoint + " (Fichier > Paramètres serveur SQL)";
             }
         }
 
@@ -256,13 +392,25 @@ namespace WindowsFormsApp1
             btnReport.Enabled = !busy;
             btnBadgeReport.Enabled = !busy;
             btnTokenReport.Enabled = !busy;
+            btnFactsheetReport.Enabled = !busy;
+            btnRegistrationFormReport.Enabled = !busy;
+            btnFocalPointSearch.Enabled = !busy;
             btnPreview.Enabled = !busy;
             btnCancel.Enabled = busy;
+
+            mnuGenerateMissing.Enabled = !busy;
+            mnuRegenerateAll.Enabled = !busy;
+            mnuGenerateFpQrCodes.Enabled = !busy;
+            mnuReports.Enabled = !busy;
+            mnuSearch.Enabled = !busy;
+            mnuRefreshStats.Enabled = !busy;
+            mnuDatabaseConfig.Enabled = !busy;
 
             if (busy)
             {
                 progressBar.Value = 0;
                 lblProgress.Text = "Préparation...";
+                statusLabel.Text = "Génération des QR codes en cours...";
             }
         }
 

@@ -59,7 +59,7 @@ namespace WindowsFormsApp1.Reports
         /// </summary>
         public static List<string> LoadProjectCodes()
         {
-            using (var db = new TOKEN_GEN_DBEntities())
+            using (var db = TOKEN_GEN_DBEntities.Create())
             {
                 return db.identification_data
                     .AsNoTracking()
@@ -84,7 +84,7 @@ namespace WindowsFormsApp1.Reports
 
             List<TokenItem> items;
 
-            using (var db = new TOKEN_GEN_DBEntities())
+            using (var db = TOKEN_GEN_DBEntities.Create())
             {
                 var query = db.identification_data
                     .AsNoTracking()

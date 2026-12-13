@@ -154,6 +154,7 @@ namespace WindowsFormsApp1.Reports
             Cursor = busy ? Cursors.WaitCursor : Cursors.Default;
             cboProject.Enabled = !busy;
             btnExecute.Enabled = !busy && cboProject.Items.Count > 0;
+            progressLoading.Visible = busy;
 
             if (statusMessage != null)
             {

@@ -36,6 +36,7 @@ namespace WindowsFormsApp1.Reports
             this.numMax = new System.Windows.Forms.NumericUpDown();
             this.btnActualiser = new System.Windows.Forms.Button();
             this.lblCompte = new System.Windows.Forms.Label();
+            this.progressLoading = new System.Windows.Forms.ProgressBar();
             this.reportViewer = new Microsoft.Reporting.WinForms.ReportViewer();
             this.panelFiltres.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numMax)).BeginInit();
@@ -43,6 +44,9 @@ namespace WindowsFormsApp1.Reports
             // 
             // panelFiltres
             // 
+            this.panelFiltres.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.panelFiltres.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelFiltres.Controls.Add(this.progressLoading);
             this.panelFiltres.Controls.Add(this.lblSite);
             this.panelFiltres.Controls.Add(this.cboSite);
             this.panelFiltres.Controls.Add(this.lblRecherche);
@@ -54,7 +58,7 @@ namespace WindowsFormsApp1.Reports
             this.panelFiltres.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelFiltres.Location = new System.Drawing.Point(0, 0);
             this.panelFiltres.Name = "panelFiltres";
-            this.panelFiltres.Size = new System.Drawing.Size(1100, 52);
+            this.panelFiltres.Size = new System.Drawing.Size(1100, 60);
             this.panelFiltres.TabIndex = 0;
             // 
             // lblSite
@@ -126,17 +130,29 @@ namespace WindowsFormsApp1.Reports
             // lblCompte
             // 
             this.lblCompte.AutoSize = true;
-            this.lblCompte.Location = new System.Drawing.Point(834, 18);
+            this.lblCompte.Location = new System.Drawing.Point(834, 12);
             this.lblCompte.Name = "lblCompte";
             this.lblCompte.Size = new System.Drawing.Size(0, 15);
             this.lblCompte.TabIndex = 7;
             // 
+            // progressLoading
+            // 
+            this.progressLoading.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.progressLoading.Location = new System.Drawing.Point(834, 34);
+            this.progressLoading.MarqueeAnimationSpeed = 28;
+            this.progressLoading.Name = "progressLoading";
+            this.progressLoading.Size = new System.Drawing.Size(250, 14);
+            this.progressLoading.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
+            this.progressLoading.TabIndex = 8;
+            this.progressLoading.Visible = false;
+            // 
             // reportViewer
             // 
             this.reportViewer.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.reportViewer.Location = new System.Drawing.Point(0, 52);
+            this.reportViewer.Location = new System.Drawing.Point(0, 60);
             this.reportViewer.Name = "reportViewer";
-            this.reportViewer.Size = new System.Drawing.Size(1100, 698);
+            this.reportViewer.Size = new System.Drawing.Size(1100, 690);
             this.reportViewer.TabIndex = 1;
             // 
             // ReportForm
@@ -170,6 +186,7 @@ namespace WindowsFormsApp1.Reports
         private System.Windows.Forms.NumericUpDown numMax;
         private System.Windows.Forms.Button btnActualiser;
         private System.Windows.Forms.Label lblCompte;
+        private System.Windows.Forms.ProgressBar progressLoading;
         private Microsoft.Reporting.WinForms.ReportViewer reportViewer;
     }
 }

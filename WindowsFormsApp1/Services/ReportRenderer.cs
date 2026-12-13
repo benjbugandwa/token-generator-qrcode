@@ -183,5 +183,101 @@ namespace WindowsFormsApp1.Services
             report.DataSources.Add(new ReportDataSource(RegistrationTokenReportData.DataSourceName, rows));
             return report;
         }
+
+        public static byte[] RenderFactsheetPdf(IList<FactsheetRow> rows)
+        {
+            using (var report = CreateFactsheetReport(rows))
+            {
+                return report.Render("PDF");
+            }
+        }
+
+        public static byte[] RenderFactsheetWord(IList<FactsheetRow> rows)
+        {
+            using (var report = CreateFactsheetReport(rows))
+            {
+                return report.Render("WORDOPENXML");
+            }
+        }
+
+        public static byte[] RenderFactsheetFirstPagePng(IList<FactsheetRow> rows)
+        {
+            using (var report = CreateFactsheetReport(rows))
+            {
+                string mimeType;
+                string encoding;
+                string extension;
+                string[] streamIds;
+                Warning[] warnings;
+
+                return report.Render(
+                    "IMAGE",
+                    PngDeviceInfo,
+                    out mimeType,
+                    out encoding,
+                    out extension,
+                    out streamIds,
+                    out warnings);
+            }
+        }
+
+        private static LocalReport CreateFactsheetReport(IList<FactsheetRow> rows)
+        {
+            var report = new LocalReport
+            {
+                ReportEmbeddedResource = FactsheetReportConstants.ReportResourceName
+            };
+
+            report.DataSources.Add(new ReportDataSource(FactsheetReportConstants.DataSourceName, rows));
+            return report;
+        }
+
+        public static byte[] RenderRegistrationFormPdf(IList<RegistrationFormRow> rows)
+        {
+            using (var report = CreateRegistrationFormReport(rows))
+            {
+                return report.Render("PDF");
+            }
+        }
+
+        public static byte[] RenderRegistrationFormWord(IList<RegistrationFormRow> rows)
+        {
+            using (var report = CreateRegistrationFormReport(rows))
+            {
+                return report.Render("WORDOPENXML");
+            }
+        }
+
+        public static byte[] RenderRegistrationFormFirstPagePng(IList<RegistrationFormRow> rows)
+        {
+            using (var report = CreateRegistrationFormReport(rows))
+            {
+                string mimeType;
+                string encoding;
+                string extension;
+                string[] streamIds;
+                Warning[] warnings;
+
+                return report.Render(
+                    "IMAGE",
+                    PngDeviceInfo,
+                    out mimeType,
+                    out encoding,
+                    out extension,
+                    out streamIds,
+                    out warnings);
+            }
+        }
+
+        private static LocalReport CreateRegistrationFormReport(IList<RegistrationFormRow> rows)
+        {
+            var report = new LocalReport
+            {
+                ReportEmbeddedResource = RegistrationFormReportConstants.ReportResourceName
+            };
+
+            report.DataSources.Add(new ReportDataSource(RegistrationFormReportConstants.DataSourceName, rows));
+            return report;
+        }
     }
 }

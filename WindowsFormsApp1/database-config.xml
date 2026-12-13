@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Configuration de connexion SQL Server (mode local ou client-serveur).
+  Pour utiliser l'application sur une machine cliente :
+    1. Renseignez l'adresse IP ou le nom du serveur SQL dans <Server>
+       (ex. 192.168.1.10 ou 192.168.1.10\SQLEXPRESS).
+    2. Indiquez le port TCP dans <Port> si différent ou explicite (ex. 1433).
+       Laissez vide pour une instance nommée (\SQLEXPRESS) ou le port par défaut.
+    3. Pour une authentification SQL Server sur le réseau local, mettez
+       <IntegratedSecurity>false</IntegratedSecurity> et renseignez <Username> et <Password>.
+-->
+<DatabaseConfig>
+  <Server>localhost</Server>
+  <Port></Port>
+  <Database>TOKEN_GEN_DB</Database>
+  <IntegratedSecurity>true</IntegratedSecurity>
+  <Username></Username>
+  <Password></Password>
+  <TrustServerCertificate>true</TrustServerCertificate>
+  <ConnectTimeout>15</ConnectTimeout>
+</DatabaseConfig>

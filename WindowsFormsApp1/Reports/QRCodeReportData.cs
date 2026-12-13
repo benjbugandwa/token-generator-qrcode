@@ -32,7 +32,7 @@ namespace WindowsFormsApp1.Reports
 
         public static List<string> LoadSites()
         {
-            using (var db = new TOKEN_GEN_DBEntities())
+            using (var db = TOKEN_GEN_DBEntities.Create())
             {
                 return db.identification_data
                     .AsNoTracking()
@@ -51,7 +51,7 @@ namespace WindowsFormsApp1.Reports
                 maxRows = DefaultMaxRows;
             }
 
-            using (var db = new TOKEN_GEN_DBEntities())
+            using (var db = TOKEN_GEN_DBEntities.Create())
             {
                 var query = db.identification_data
                     .AsNoTracking()

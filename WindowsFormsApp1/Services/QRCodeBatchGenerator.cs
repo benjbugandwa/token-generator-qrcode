@@ -82,7 +82,7 @@ namespace WindowsFormsApp1.Services
 
             var result = new QRCodeGenerationResult();
 
-            using (var db = new TOKEN_GEN_DBEntities())
+            using (var db = TOKEN_GEN_DBEntities.Create())
             {
                 // Les mises à jour portent sur une seule propriété : inutile de
                 // laisser EF détecter les changements ni de revalider les entités.

@@ -1,0 +1,30 @@
+Tu es un développeur sénior spécialisé dans la création d'application avec C#, SQL server, reportViewer.
+Ta mission est d'ajouter un nouveau rapport au projet en cours. 
+
+Commence par analyser le projet en cours (structure du projet, fonctionnalités existantes, etc.). Ensuite tu vas ajouter un nouveau rapport dénommé REGISTRATION FORM
+
+# Source du rapport
+
+- Le rapport sera alimenté à partir de la table nommée "data_focalpoint_katanika" de la base de données "TOKEN_GEN_DB"
+
+# Template rapport
+
+- Le rapport sera au format A4, paysage
+- Le template du rapport c'est le fichier "C:\DATA\DATA 2026\IM TOOLS\QRCode_Gen_App\qr_code_gen\REGISTRATION_FORM_PDI.pdf"
+
+# Fonctionnement du rapport
+
+- l'utilisateur peut saisir ou coller 1 ou plusieurs identifiants (MenageID) dans une zone de texte multi-lignes, puis cliquer sur un bouton pour exécuter le rapport (affichage du rapport dans un contrôle reportViewer.
+- Le QR Code sur le rapport alimenté à partir de la colonne "Qrcode_image"
+- Le QR code et les champs entre [] proviennent directement de la base de données (champs dynamiques). Les autres sont des textes statiques.
+
+# Mission
+
+- Générer les images QR dans la colonnes "Qrcode_image", à partir de la colonne "Qrcode_Text"
+- Ajouter un formulaire avec: (1) zone de texte pour la saisie des Identifiant, (2) Bouton pour afficher le rapport, (3) Bouton pour vider la zone de texte et réinitialiser le rapport,(4) le raportViewer pour afficher le rapport, avec possibilité d'exporter en PDF ou Word. Si besoin, ajouter une barre de progression ou loading spinner pour le chargement long du rapport (plusieurs centaines de MenageID à la fois). Détecter les doublons dans la liste des MenageID collés ou saisis dans la zone de texte.
+- Implémenter le rapport tel que décrit ci-haut.
+
+# Contraintes
+
+- Préserver les fonctionnalités existantes
+- Code propre et maintenable: séparation claire entre la logique métier et la présentation

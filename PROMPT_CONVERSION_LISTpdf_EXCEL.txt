@@ -1,0 +1,32 @@
+Agis en tant qu'expert en extraction et structuration de données.
+J'ai un fichier PDF ici: "C:\DATA\DATA 2026\IM TOOLS\QRCode_Gen_App\qr_code_gen\LISTES_NOUVELLE_VAGUE.pdf";  
+Ta mission est de convertir cette liste pdf au format excel (.xlsx). Tu dois retranscrite les informations du fichier pdf le plus fidèlement possible dans le fichier excel.
+
+
+Ce fichier contient une liste des de 16 pages au format .pdf;
+ 
+
+### 1. Structure des colonnes
+
+Le fichier excel à générer doit inclure uniquement les 4 premières colonnes (N°, NOM ET POST-NOM DU POINT FOCAL, SEXE et TAILLE).
+
+### 2. Règles strictes d'extraction et de nettoyage
+
+- **Exhaustivité totale :** Extrais 100 % des lignes de la première à la dernière page. Ne résume pas, ne tronque pas la liste et n'omets aucun élément.
+- **Nettoyage des sauts de page :** Ignore les en-têtes de page répétés, les pieds de page, les numéros de page et les filigranes.
+- **Gestion des lignes multiples :** Si un élément ou une description s'étend sur plusieurs lignes dans le PDF, fusionne-le dans une seule et même cellule sans décaler les colonnes suivantes.
+- Cellules vides : si une information est absente pour une ligne, laisse la cellule vide sans décaler les données des colonnes voisines.
+
+### 3. Mise en forme du fichier Excel attendu
+
+Génère un fichier téléchargeable au format **.xlsx** avec :
+- La première ligne figée (volet figé) et mise en gras avec un fond coloré sobre.
+- Les filtres automatiques activés sur tous les en-têtes.
+- La largeur des colonnes ajustée automatiquement au contenu.
+
+### 4. Contrôle qualité dans ta réponse
+
+Une fois le fichier généré, affiche dans le chat :
+1. Un aperçu en tableau Markdown des **10 premières lignes** extraites.
+2. Le **nombre total de lignes** extraites pour que je puisse vérifier qu'il correspond au PDF.
+3. La liste des éventuelles anomalies ou lignes illisibles rencontrées dans le document.

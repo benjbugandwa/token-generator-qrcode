@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Reporting.WinForms;
 
@@ -7,23 +8,29 @@ namespace WindowsFormsApp1.Reports
     public partial class ReportForm : Form
     {
         private bool _ready;
+        private bool _isLoading;
 
         public ReportForm()
         {
             InitializeComponent();
         }
 
-        private void ReportForm_Load(object sender, EventArgs e)
+        private async void ReportForm_Load(object sender, EventArgs e)
         {
             try
             {
-                Cursor = Cursors.WaitCursor;
+                SetBusy(true, "Chargement des sites...");
 
+                var sites = await Task.Run(() => QRCodeReportData.LoadSites());
+
+                cboSite.BeginUpdate();
+                cboSite.Items.Clear();
                 cboSite.Items.Add("(Tous les sites)");
-                foreach (var site in QRCodeReportData.LoadSites())
+                foreach (var site in sites)
                 {
                     cboSite.Items.Add(site);
                 }
+                cboSite.EndUpdate();
 
                 cboSite.SelectedIndex = 0;
             }
@@ -38,7 +45,7 @@ namespace WindowsFormsApp1.Reports
             }
             finally
             {
-                Cursor = Cursors.Default;
+                SetBusy(false, null);
             }
 
             reportViewer.ProcessingMode = ProcessingMode.Local;
@@ -47,40 +54,47 @@ namespace WindowsFormsApp1.Reports
             reportViewer.ZoomPercent = 100;
 
             _ready = true;
-            ActualiserRapport();
+            await ActualiserRapportAsync();
         }
 
-        private void cboSite_SelectedIndexChanged(object sender, EventArgs e)
+        private async void cboSite_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_ready && cboSite.SelectedIndex >= 0)
             {
-                ActualiserRapport();
+                await ActualiserRapportAsync();
             }
         }
 
-        private void btnActualiser_Click(object sender, EventArgs e)
+        private async void btnActualiser_Click(object sender, EventArgs e)
         {
-            ActualiserRapport();
+            await ActualiserRapportAsync();
         }
 
-        private void txtRecherche_KeyDown(object sender, KeyEventArgs e)
+        private async void txtRecherche_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
-                ActualiserRapport();
+                await ActualiserRapportAsync();
             }
         }
 
-        private void ActualiserRapport()
+        private async Task ActualiserRapportAsync()
         {
+            if (_isLoading)
+            {
+                return;
+            }
+
             try
             {
-                Cursor = Cursors.WaitCursor;
-                btnActualiser.Enabled = false;
+                SetBusy(true, "Chargement du rapport...");
 
                 var site = cboSite.SelectedIndex <= 0 ? null : cboSite.SelectedItem as string;
-                var rows = QRCodeReportData.Load(site, txtRecherche.Text, (int)numMax.Value);
+                var search = txtRecherche.Text;
+                var maxRows = (int)numMax.Value;
+
+                var rows = await Task.Run(() => QRCodeReportData.Load(site, search, maxRows));
 
                 reportViewer.LocalReport.DataSources.Clear();
                 reportViewer.LocalReport.ReportEmbeddedResource = QRCodeReportData.ReportResourceName;
@@ -92,6 +106,7 @@ namespace WindowsFormsApp1.Reports
             }
             catch (Exception ex)
             {
+                lblCompte.Text = "Erreur lors du chargement.";
                 MessageBox.Show(
                     this,
                     "Échec du chargement du rapport : " + ex.Message,
@@ -101,8 +116,23 @@ namespace WindowsFormsApp1.Reports
             }
             finally
             {
-                Cursor = Cursors.Default;
-                btnActualiser.Enabled = true;
+                SetBusy(false, null);
+            }
+        }
+
+        private void SetBusy(bool busy, string message)
+        {
+            _isLoading = busy;
+            Cursor = busy ? Cursors.WaitCursor : Cursors.Default;
+            btnActualiser.Enabled = !busy;
+            cboSite.Enabled = !busy;
+            txtRecherche.Enabled = !busy;
+            numMax.Enabled = !busy;
+            progressLoading.Visible = busy;
+
+            if (message != null)
+            {
+                lblCompte.Text = message;
             }
         }
     }
